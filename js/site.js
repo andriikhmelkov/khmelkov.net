@@ -126,6 +126,8 @@
     canvas.width = innerWidth * ratio;
     canvas.height = innerHeight * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // Resizing clears the canvas; with reduced motion no animation frame repaints it.
+    if (reducedMotion) drawFlakes();
   }
 
   function drawFlakes() {
@@ -172,8 +174,6 @@
       canvas.setAttribute("aria-hidden", "true");
       document.body.append(canvas);
       context = canvas.getContext("2d");
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
       flakes = Array.from({ length: Math.round(innerWidth / 10) }, () => ({
         x: Math.random() * innerWidth,
         y: Math.random() * innerHeight,
@@ -181,9 +181,9 @@
         speed: 0.4 + Math.random() * 1.1,
         phase: Math.random() * Math.PI * 2,
       }));
-      if (reducedMotion) {
-        drawFlakes();
-      } else {
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      if (!reducedMotion) {
         tick();
         waddle();
       }
@@ -305,7 +305,9 @@
     historyIndex = history.length;
     print(`$ ${line}`, "is-command");
     const [name, ...args] = line.split(/\s+/);
-    const command = commands[name.toLowerCase()];
+    const key = name.toLowerCase();
+    // Own keys only, so "constructor" or "__proto__" don't reach Object.prototype.
+    const command = Object.hasOwn(commands, key) ? commands[key] : undefined;
     const result = command ? command(args) : `command not found: ${name}. Type help.`;
     if (result) print(result);
   });
