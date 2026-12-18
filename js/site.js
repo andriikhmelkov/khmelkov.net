@@ -106,21 +106,41 @@
   }
 
   /* Core samples: click a career layer to dig */
-  document.querySelectorAll(".stratum").forEach((layer) => {
-    const sample = layer.querySelector(".core-sample");
+  const layers = [...document.querySelectorAll(".stratum")];
+
+  function shake(layer) {
     const inner = layer.querySelector(".wrap");
+    inner.classList.remove("is-digging");
+    void inner.offsetWidth;
+    inner.classList.add("is-digging");
+  }
+
+  layers.forEach((layer) => {
+    const sample = layer.querySelector(".core-sample");
 
     layer.addEventListener("click", (event) => {
       if (event.target.closest("a, button")) return;
       if (String(window.getSelection())) return;
       sample.hidden = !sample.hidden;
-      if (!reducedMotion) {
-        inner.classList.remove("is-digging");
-        void inner.offsetWidth;
-        inner.classList.add("is-digging");
-      }
+      store.set("core-sampled", true);
+      if (!reducedMotion) shake(layer);
     });
   });
+
+  // A hint that the layers are clickable: one tremor runs down them the first time they
+  // come into view, until the visitor has taken a sample.
+  const strata = document.querySelector(".strata");
+  if (strata && !reducedMotion && !store.get("core-sampled", false) && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        layers.forEach((layer, index) => setTimeout(() => shake(layer), 600 + index * 140));
+      },
+      { rootMargin: "0px 0px -40% 0px" }
+    );
+    observer.observe(strata);
+  }
 
   /* Antarctica mode */
   const PENGUIN_FILLED =

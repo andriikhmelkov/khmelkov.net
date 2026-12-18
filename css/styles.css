@@ -1046,6 +1046,17 @@ p {
   cursor: pointer;
 }
 
+/* Hint that a layer can be dug into: it lifts slightly under the pointer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stratum .wrap {
+    transition: translate 0.2s ease-out;
+  }
+
+  .stratum:hover .wrap {
+    translate: 0 -3px;
+  }
+}
+
 .core-sample {
   margin-top: 0.75rem !important;
   font-family: var(--sans);
