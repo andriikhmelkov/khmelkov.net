@@ -36,7 +36,8 @@ The "Away from work" section contains `.reel`, a full-bleed photo strip. Its bas
 
 Career facts must come from the user. The public timeline starts at system administrator. Easter egg copy can joke, but must not invent facts about the user's life.
 
+The hero portrait (`img/andrii-{600,1000,1200}.*`) is a 4:5 crop of a photo by Vitalie Odobescu. When re-exporting it, keep the photographer's copyright in the file metadata.
+
 ## Known loose ends
 
 - The `img/reel-*.webp` photos carry descriptive alt text rather than place names, because the locations were never confirmed.
-- `img/andrii-960.jpg` is only 960×577, so the tall hero crop looks soft on high-DPI screens.
