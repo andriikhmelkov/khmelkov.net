@@ -35,7 +35,9 @@
   /* Species hunt */
   const critters = [...document.querySelectorAll(".critter")];
   const total = critters.length;
-  const found = new Set(store.get("species-found", []));
+  const species = new Set(critters.map((critter) => critter.dataset.species));
+  // Drop saved species that are no longer on the page, so a renamed critter can't count twice.
+  const found = new Set(store.get("species-found", []).filter((name) => species.has(name)));
   const log = document.getElementById("field-log");
   const logCount = log.querySelector("[data-count]");
   const logList = log.querySelector("ul");
@@ -86,6 +88,15 @@
   });
 
   renderLog();
+
+  // The hint only appears with the script, since the hunt needs it to work.
+  const hint = document.querySelector("[data-hunt-hint]");
+  if (hint && total) {
+    const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const count = words[total] ?? String(total);
+    hint.textContent = `${count[0].toUpperCase()}${count.slice(1)} ${total === 1 ? "species is" : "species are"} hiding on this page, too. How many can you spot?`;
+    hint.hidden = false;
+  }
 
   /* Without the dealing animation the strip is a horizontal scroller, so it needs a tab stop. */
   const scroller = document.querySelector(".reel-scroller");
@@ -220,14 +231,28 @@
   const history = [];
   let historyIndex = 0;
 
+  // Terminal files are read from the page, so editing the HTML keeps them current.
+  const text = (element) => (element ? element.textContent.replace(/\s+/g, " ").trim() : "");
+  const linkedin = document.querySelector('.contact a[href*="linkedin.com"]')?.href ?? "https://www.linkedin.com/in/khmelkov/";
+  const linkedinShort = linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+  const roles = [...document.querySelectorAll(".stratum")].map((layer) => ({
+    title: text(layer.querySelector("h3")),
+    summary: text(layer.querySelector("p:not(.now):not(.core-sample)")),
+  }));
+
   const files = {
-    "career.txt":
-      "Engineering leader     now, at Delos Insurance Solutions\nSoftware engineer\nQA engineer\nSystem administrator   where it started",
-    "principles.txt":
-      'Acceptance   "I am human, nothing human is foreign to me."  Terence\nCourage      "Justification = reluctance."\nOptimism     "The primary cause of unhappiness is not the situation,\n              but your thoughts about it."  Eckhart Tolle',
-    "away.txt":
-      "Travel films, photography, nature notes, reading, and giving back.\nThe links are in the \"Away from work\" section.",
-    "contact.txt": "LinkedIn: linkedin.com/in/khmelkov\nOr skip the formalities: sudo hire andrii",
+    "career.txt": roles.map(({ title, summary }) => `${title}\n  ${summary}`).join("\n\n"),
+    "principles.txt": [...document.querySelectorAll(".principle")]
+      .map((principle) => {
+        const source = text(principle.querySelector("figcaption"));
+        return `${text(principle.querySelector("h3"))}\n  ${text(principle.querySelector("blockquote"))}${source ? `\n  ${source}` : ""}`;
+      })
+      .join("\n\n"),
+    "away.txt": `${[...document.querySelectorAll(".pursuits h3")]
+      .map((heading, index) => (index ? text(heading).replace(/^./, (c) => c.toLowerCase()) : text(heading)))
+      .join(", ")}.\nThe links are in the "Away from work" section.`,
+    "contact.txt": `LinkedIn: ${linkedinShort}\nOr skip the formalities: sudo hire andrii`,
   };
 
   const greetings = () => "Hello! Привіт! Привет!";
@@ -236,7 +261,7 @@
     help: () =>
       "whoami          who runs this place\nls              list files\ncat <file>      read a file\nuptime          how long this has been running\nping andrii     check if I'm reachable\nspecies         your field log progress\nsnow            Antarctica mode\nhello           say hi, in three languages\nclear, exit",
     whoami: () =>
-      "Andrii Khmelkov. System administrator, then QA engineer, then software engineer.\nNow an engineering leader in the San Francisco Bay Area.",
+      `${text(document.querySelector(".hero-lead"))}\nPath: ${roles.map((role) => role.title).reverse().join(" → ")}`,
     ls: () => Object.keys(files).join("   "),
     cat: ([name]) => {
       if (!name) return "usage: cat <file>";
@@ -245,7 +270,7 @@
     uptime: () => "up since the first server I kept alive, load average: high ambiguity, handled",
     ping: ([host]) =>
       host === "andrii"
-        ? "PING andrii (linkedin.com/in/khmelkov)\n64 bytes from andrii: icmp_seq=1 time=fast\n1 packet transmitted, 1 received, 0% packet loss"
+        ? `PING andrii (${linkedinShort})\n64 bytes from andrii: icmp_seq=1 time=fast\n1 packet transmitted, 1 received, 0% packet loss`
         : `ping: ${host ?? ""}: unknown host. Try ping andrii.`,
     species: () =>
       found.size === total
@@ -260,7 +285,7 @@
     "привіт": greetings,
     sudo: (args) => {
       if (args.join(" ") === "hire andrii") {
-        window.open("https://www.linkedin.com/in/khmelkov/", "_blank", "noopener");
+        window.open(linkedin, "_blank", "noopener");
         return "[sudo] permission granted. Opening LinkedIn in a new tab.";
       }
       return "visitor is not in the sudoers file. This incident will be reported.\n(Hint: sudo hire andrii)";
