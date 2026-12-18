@@ -15,7 +15,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Pushing to main is production, so broken markup or a missing file stops the deploy.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate HTML
+        run: npx --yes html-validate@11 index.html 404.html
+      - name: Check local links, images, and anchors
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Offline: external sites rate-limit or block bots, which would make deploys flaky.
+          args: --offline --no-progress --include-fragments --root-dir ${{ github.workspace }} index.html 404.html
+          fail: true
+      - name: Check asset paths in CSS
+        run: |
+          status=0
+          for ref in $(grep -o "url([^)]*)" css/styles.css | sed -E "s/^url\(['\"]?//; s/['\"]?\)$//"); do
+            [ -f "css/$ref" ] || { echo "Missing file referenced from css/styles.css: $ref"; status=1; }
+          done
+          exit $status
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
