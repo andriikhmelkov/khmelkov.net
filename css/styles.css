@@ -597,7 +597,7 @@ p {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reel {
-      --card: min(42vw, 26rem, 46vh);
+      --card: min(42vw, 26rem, 46svh);
       --shift: calc((var(--card) + 2rem) / 2);
       height: 530vh;
       margin-block: 0;
@@ -610,7 +610,8 @@ p {
       display: grid;
       align-content: center;
       justify-items: center;
-      height: 100vh;
+      /* svh: on mobile, 100vh is taller than the screen while the browser toolbar shows. */
+      height: 100svh;
       padding-inline: var(--gutter);
       overflow: hidden;
     }
@@ -683,7 +684,7 @@ p {
     /* Narrow screens: the piles sit above and below instead of side by side. */
     @media (max-width: 700px) {
       .reel {
-        --card: min(66vw, 17rem, 28vh);
+        --card: min(66vw, 17rem, 28svh);
         --shift: calc((var(--card) + 1.5rem) / 2);
         height: 570vh;
       }
