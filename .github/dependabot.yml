@@ -1,0 +1,12 @@
+# The deploy workflow pins actions to commit SHAs; this opens a monthly PR to update them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
