@@ -246,10 +246,6 @@ p {
   text-decoration: none;
 }
 
-.site-nav svg {
-  vertical-align: -0.125em;
-}
-
 @media (max-width: 370px) {
   .site-nav ul {
     font-size: 0.875rem;
