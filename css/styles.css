@@ -310,7 +310,8 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4rem);
+  /* At full width this makes the text column as tall as the portrait beside it. */
+  font-size: clamp(2rem, 1.4rem + 1.7vw, 2.75rem);
   font-stretch: 112%;
   font-weight: 800;
   line-height: 1.04;
@@ -319,6 +320,7 @@ p {
 
 .hero h1 span {
   display: block;
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -583,7 +585,7 @@ p {
     .reel {
       --card: min(42vw, 26rem, 46svh);
       --shift: calc((var(--card) + 2rem) / 2);
-      height: 530vh;
+      height: 630vh;
       margin-block: 0;
       view-timeline: --reel block;
     }
@@ -649,28 +651,34 @@ p {
       height: 100%;
     }
 
-    .reel-item:nth-child(1) { animation-range: contain 0% contain 16%; --rot-a: -6deg; --rot-b: 3deg; --z-left: 32; --z-right: 1; }
-    .reel-item:nth-child(2) { animation-range: contain 5.71% contain 21.71%; --rot-a: 4deg; --rot-b: -4deg; --z-left: 31; --z-right: 2; }
-    .reel-item:nth-child(3) { animation-range: contain 11.43% contain 27.43%; --rot-a: -3deg; --rot-b: 5deg; --z-left: 30; --z-right: 3; }
-    .reel-item:nth-child(4) { animation-range: contain 17.14% contain 33.14%; --rot-a: 7deg; --rot-b: -2deg; --z-left: 29; --z-right: 4; }
-    .reel-item:nth-child(5) { animation-range: contain 22.86% contain 38.86%; --rot-a: -5deg; --rot-b: 6deg; --z-left: 28; --z-right: 5; }
-    .reel-item:nth-child(6) { animation-range: contain 28.57% contain 44.57%; --rot-a: 2deg; --rot-b: -6deg; --z-left: 27; --z-right: 6; }
-    .reel-item:nth-child(7) { animation-range: contain 34.29% contain 50.29%; --rot-a: -7deg; --rot-b: 2deg; --z-left: 26; --z-right: 7; }
-    .reel-item:nth-child(8) { animation-range: contain 40% contain 56%; --rot-a: 5deg; --rot-b: -5deg; --z-left: 25; --z-right: 8; }
-    .reel-item:nth-child(9) { animation-range: contain 45.71% contain 61.71%; --rot-a: -2deg; --rot-b: 4deg; --z-left: 24; --z-right: 9; }
-    .reel-item:nth-child(10) { animation-range: contain 51.43% contain 67.43%; --rot-a: 6deg; --rot-b: -3deg; --z-left: 23; --z-right: 10; }
-    .reel-item:nth-child(11) { animation-range: contain 57.14% contain 73.14%; --rot-a: -4deg; --rot-b: 7deg; --z-left: 22; --z-right: 11; }
-    .reel-item:nth-child(12) { animation-range: contain 62.86% contain 78.86%; --rot-a: 3deg; --rot-b: -6deg; --z-left: 21; --z-right: 12; }
-    .reel-item:nth-child(13) { animation-range: contain 68.57% contain 84.57%; --rot-a: -7deg; --rot-b: 2deg; --z-left: 20; --z-right: 13; }
-    .reel-item:nth-child(14) { animation-range: contain 74.29% contain 90.29%; --rot-a: 6deg; --rot-b: -4deg; --z-left: 19; --z-right: 14; }
-    .reel-item:nth-child(15) { animation-range: contain 80% contain 96%; --rot-a: -5deg; --rot-b: 5deg; --z-left: 18; --z-right: 15; }
+    .reel-item:nth-child(1) { animation-range: contain 0% contain 13%; --rot-a: -6deg; --rot-b: 3deg; --z-left: 45; --z-right: 1; }
+    .reel-item:nth-child(2) { animation-range: contain 4.15% contain 17.15%; --rot-a: 4deg; --rot-b: -4deg; --z-left: 44; --z-right: 2; }
+    .reel-item:nth-child(3) { animation-range: contain 8.3% contain 21.3%; --rot-a: -3deg; --rot-b: 5deg; --z-left: 43; --z-right: 3; }
+    .reel-item:nth-child(4) { animation-range: contain 12.45% contain 25.45%; --rot-a: 7deg; --rot-b: -2deg; --z-left: 42; --z-right: 4; }
+    .reel-item:nth-child(5) { animation-range: contain 16.6% contain 29.6%; --rot-a: -5deg; --rot-b: 6deg; --z-left: 41; --z-right: 5; }
+    .reel-item:nth-child(6) { animation-range: contain 20.75% contain 33.75%; --rot-a: 2deg; --rot-b: -6deg; --z-left: 40; --z-right: 6; }
+    .reel-item:nth-child(7) { animation-range: contain 24.9% contain 37.9%; --rot-a: -7deg; --rot-b: 2deg; --z-left: 39; --z-right: 7; }
+    .reel-item:nth-child(8) { animation-range: contain 29.05% contain 42.05%; --rot-a: 5deg; --rot-b: -5deg; --z-left: 38; --z-right: 8; }
+    .reel-item:nth-child(9) { animation-range: contain 33.2% contain 46.2%; --rot-a: -2deg; --rot-b: 4deg; --z-left: 37; --z-right: 9; }
+    .reel-item:nth-child(10) { animation-range: contain 37.35% contain 50.35%; --rot-a: 6deg; --rot-b: -3deg; --z-left: 36; --z-right: 10; }
+    .reel-item:nth-child(11) { animation-range: contain 41.5% contain 54.5%; --rot-a: -4deg; --rot-b: 7deg; --z-left: 35; --z-right: 11; }
+    .reel-item:nth-child(12) { animation-range: contain 45.65% contain 58.65%; --rot-a: 3deg; --rot-b: -6deg; --z-left: 34; --z-right: 12; }
+    .reel-item:nth-child(13) { animation-range: contain 49.8% contain 62.8%; --rot-a: -7deg; --rot-b: 2deg; --z-left: 33; --z-right: 13; }
+    .reel-item:nth-child(14) { animation-range: contain 53.95% contain 66.95%; --rot-a: 6deg; --rot-b: -4deg; --z-left: 32; --z-right: 14; }
+    .reel-item:nth-child(15) { animation-range: contain 58.1% contain 71.1%; --rot-a: -5deg; --rot-b: 5deg; --z-left: 31; --z-right: 15; }
+    .reel-item:nth-child(16) { animation-range: contain 62.25% contain 75.25%; --rot-a: 4deg; --rot-b: -3deg; --z-left: 30; --z-right: 16; }
+    .reel-item:nth-child(17) { animation-range: contain 66.4% contain 79.4%; --rot-a: -6deg; --rot-b: 4deg; --z-left: 29; --z-right: 17; }
+    .reel-item:nth-child(18) { animation-range: contain 70.55% contain 83.55%; --rot-a: 3deg; --rot-b: -5deg; --z-left: 28; --z-right: 18; }
+    .reel-item:nth-child(19) { animation-range: contain 74.7% contain 87.7%; --rot-a: -4deg; --rot-b: 6deg; --z-left: 27; --z-right: 19; }
+    .reel-item:nth-child(20) { animation-range: contain 78.85% contain 91.85%; --rot-a: 5deg; --rot-b: -2deg; --z-left: 26; --z-right: 20; }
+    .reel-item:nth-child(21) { animation-range: contain 83% contain 96%; --rot-a: -3deg; --rot-b: 3deg; --z-left: 25; --z-right: 21; }
 
     /* Narrow screens: the piles sit above and below instead of side by side. */
     @media (max-width: 700px) {
       .reel {
         --card: min(66vw, 17rem, 28svh);
         --shift: calc((var(--card) + 1.5rem) / 2);
-        height: 570vh;
+        height: 680vh;
       }
 
       .reel-track {
@@ -782,7 +790,7 @@ p {
 }
 
 .contact h2 {
-  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4rem);
+  font-size: clamp(2rem, 1.4rem + 1.7vw, 2.75rem);
   font-stretch: 112%;
   font-weight: 800;
   letter-spacing: -0.022em;
